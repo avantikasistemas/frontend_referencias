@@ -3,7 +3,7 @@
     <div class="navbar-left navbar-links">
       <router-link to="/" class="nav-link">Creación de Referencias</router-link>
       <router-link to="/actualizacion" class="nav-link">Actualización de Información</router-link>
-      <router-link to="/generico" class="nav-link">Creación de Genéricos</router-link>
+      <!-- <router-link to="/generico" class="nav-link">Creación de Genéricos</router-link> -->
     </div>
   </nav>
 </template>

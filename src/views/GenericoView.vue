@@ -6,7 +6,7 @@
       <div class="header-container">
         <div class="header-left">
           <img class="img-title" :src="logo" :alt="logo">
-          <h2>GENERICO EN CONSTRUCCIÓN</h2>
+          <h2>CREAR GENÉRICO</h2>
         </div>
       </div>
 
@@ -14,25 +14,30 @@
       <div class="formulario-manual">
         <div class="form-linea">
           <label for="factor">Factor:</label>
-          <input id="factor" type="text" v-model="formFields.factor" />
+          <input id="factor" type="number" v-model="formFields.factor" required/>
         </div>
 
-        <div class="form-linea">
+        <!-- <div class="form-linea">
           <label for="generico">Genérico:</label>
           <input id="generico" type="text" v-model="formFields.generico" />
-        </div>
+        </div> -->
 
         <div class="form-linea">
           <label for="descripcion">Descripción:</label>
-          <input id="descripcion" type="text" v-model="formFields.descripcion" />
+          <input id="descripcion" type="text" v-model="formFields.descripcion" required/>
         </div>
 
         <div class="form-linea">
           <label for="moneda">Moneda:</label>
-          <input id="moneda" type="text" v-model="formFields.moneda" />
+          <select id="moneda" v-model="formFields.moneda" class="select-field" required>
+            <option :disabled value="null">Seleccione una moneda</option>
+            <option value="1">1. Pesos</option>
+            <option value="4">4. Dólar</option>
+            <option value="5">5. Euro</option>
+          </select>
         </div>
 
-        <button class="btn-actualizar" @click="actualizarCampos">Actualizar</button>
+        <button class="btn-actualizar" @click="actualizarCampos">Crear</button>
       </div>
 
 
@@ -91,7 +96,7 @@ const formFields = reactive({
   factor: '',
   generico: '',
   descripcion: '',
-  moneda: ''
+  moneda: null
 })
 
 const actualizarCampos = () => {
@@ -180,11 +185,21 @@ onMounted(() => {
   font-size: 0.95rem;
 }
 
-.form-linea input {
+.form-linea input,
+.form-linea .select-field {
   width: 65%;
   padding: 5px;
   border: 1px solid #ccc;
   border-radius: 3px;
+  font-size: 1rem;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.select-field:focus {
+  outline: none;
+  border-color: #2778bf;
+  background: #f0f8ff;
 }
 
 .btn-actualizar {
@@ -289,7 +304,7 @@ onMounted(() => {
     overflow: hidden; /* Evita el scroll en toda la página */
 }
 
-.h3-title{
+.h3-title {
   font-size: 1.3rem;
 }
 

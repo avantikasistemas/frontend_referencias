@@ -10,9 +10,8 @@
         </div>
       </div>
 
-      <!-- Inputs de archivo y botón cargar, ocultar si el checkbox está activo (ahora después del checkbox) -->
+      <!-- Inputs de archivo y botón cargar -->
       <div 
-        v-if="!mostrarAcordeonProductos"
         style="display: flex; align-items: center; margin: 20px 20px;"
       >
         <input 
@@ -26,6 +25,7 @@
         <button 
           class="logout-button template-button" 
           style="height: 38px; margin-right: 10px;" 
+          @click="descargarArchivo"
         >
           Descargar Template
         </button>
@@ -38,21 +38,84 @@
           <span v-if="isLoading" class="spinner"></span>
           <span v-else>Cargar</span>
         </button>
-        <!-- Icono de ojo solo si referencias tiene datos -->
-        <i 
-          v-if="referencias && referencias.length > 0 && referencias.some(p => 
-            p.codigo || p.descripcion || p.generico || p.clase || p.contable ||
-            p.grupo || p.subgrupo || p.nit || p.porcentaje_iva || p.costo_unitario ||
-            p.maneja_inventario || p.und_1 || p.can_1 || p.und_2 || p.can_2 ||
-            p.und_3 || p.can_3 || p.und_vta || p.und_com || p.porcentaje_iva_compra ||
-            p.maneja_lotes || p.ref_anulada || p.subgrupo2 || p.subgrupo3 ||
-            p.controlado || p.maneja_series || p.codigo_enlace || p.calificacion_abc
-          )" 
-          class="fa-solid fa-eye" 
-          style="color: #ffd95e; font-size: 20px; margin-left: 12px; cursor: pointer;"
-          title="Referencias cargadas"
-          @click="abrirModalProductos"
-        ></i>
+      </div>
+      <!-- Tabla de referencias cargadas debajo del input file y botón  -->
+      <div
+        v-if="referencias && referencias.length > 0 && referencias.some(p => 
+          p.codigo || p.descripcion || p.descripcion_2 || p.descripcion_3 || p.calificacion_abc ||
+          p.nit || p.precio_fob || p.bloqueo || p.und_1 || p.can_1 ||
+          p.und_vta || p.und_com || p.grupo || p.subgrupo || p.subgrupo2 ||
+          p.subgrupo3 || p.tipo_1 || p.tipo_2 || p.tipo_3 || p.tipo_4 ||
+          p.tipo_5 || p.tipo_6 || p.tipo_7 || p.tipo_8 || p.tipo_9
+        )" 
+        class="productos-table-scroll" 
+        style="margin: 0 20px 20px 20px;"
+      >
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Descripción 2</th>
+              <th>Descripción 3</th>
+              <th>Calificación ABC</th>
+              <th>NIT</th>
+              <th>Precio Fob</th>
+              <th>Bloqueo</th>
+              <th>Und 1</th>
+              <th>Can 1</th>
+              <th>Und Vta</th>
+              <th>Und Com</th>
+              <th>Grupo</th>
+              <th>Subgrupo</th>
+              <th>Subgrupo2</th>
+              <th>Subgrupo3</th>
+              <th>Tipo 1</th>
+              <th>Tipo 2</th>
+              <th>Tipo 3</th>
+              <th>Tipo 4</th>
+              <th>Tipo 5</th>
+              <th>Tipo 6</th>
+              <th>Tipo 7</th>
+              <th>Tipo 8</th>
+              <th>Tipo 9</th>
+              <th>Eliminar</th>
+            </tr>
+          </thead>
+          <tbody v-if="referencias.length > 0">
+            <!-- Mostrar filas de referencias -->
+            <tr v-for="(row, idx) in referencias" :key="idx">
+              <td>{{ row.codigo }}</td>
+              <td>{{ row.descripcion }}</td>
+              <td>{{ row.descripcion_2 }}</td>
+              <td>{{ row.descripcion_3 }}</td>
+              <td>{{ row.calificacion_abc }}</td>
+              <td>{{ row.nit }}</td>
+              <td>{{ row.precio_fob }}</td>
+              <td>{{ row.bloqueo }}</td>
+              <td>{{ row.und_1 }}</td>
+              <td>{{ row.can_1 }}</td>
+              <td>{{ row.und_vta }}</td>
+              <td>{{ row.und_com }}</td>
+              <td>{{ row.grupo }}</td>
+              <td>{{ row.subgrupo }}</td>
+              <td>{{ row.subgrupo2 }}</td>
+              <td>{{ row.subgrupo3 }}</td>
+              <td>{{ row.tipo_1 }}</td>
+              <td>{{ row.tipo_2 }}</td>
+              <td>{{ row.tipo_3 }}</td>
+              <td>{{ row.tipo_4 }}</td>
+              <td>{{ row.tipo_5 }}</td>
+              <td>{{ row.tipo_6 }}</td>
+              <td>{{ row.tipo_7 }}</td>
+              <td>{{ row.tipo_8 }}</td>
+              <td>{{ row.tipo_9 }}</td>
+              <td>
+                <button type="button" class="delete-button" @click="eliminarRow(idx)">❌</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- Sección de Checkboxes de Campos a Actualizar -->
@@ -89,9 +152,25 @@
           <label><input type="checkbox" v-model="campos.tipo9"> Tipo 9</label>
         </div>
       </div>
-
-
+      <div style="margin-top: 16px; margin-left: 20px;">
+        <button 
+          type="submit" 
+          class="submit-button align-start" 
+          :disabled="isLoading || !(referencias && referencias.length > 0 && referencias.some(p => 
+            p.codigo || p.descripcion || p.descripcion_2 || p.descripcion_3 || p.calificacion_abc ||
+            p.nit || p.precio_fob || p.bloqueo || p.und_1 || p.can_1 ||
+            p.und_vta || p.und_com || p.grupo || p.subgrupo || p.subgrupo2 ||
+            p.subgrupo3 || p.tipo_1 || p.tipo_2 || p.tipo_3 || p.tipo_4 ||
+            p.tipo_5 || p.tipo_6 || p.tipo_7 || p.tipo_8 || p.tipo_9
+          ))"
+          @click="actualizar_referencias"
+        >
+          <span v-if="isLoading" class="spinner"></span>
+          <span v-else>Actualizar Referencias</span>
+        </button>
+      </div>
     </div>
+    
 
     <!-- Modal de éxito -->
     <div class="modal fade" id="exitoModal" tabindex="-1" aria-labelledby="exitoModalLabel" aria-hidden="true" data-bs-backdrop="static" ref="exitoModal">
@@ -129,105 +208,6 @@
         </div>
     </div>
 
-    <!-- Modal para ver y editar productos cargados -->
-    <div class="modal fade" id="productosModal" tabindex="-1" aria-labelledby="productosModalLabel" aria-hidden="true" ref="productosModal">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="productosModalLabel">Referencias cargadas</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <div class="productos-table-scroll">
-                <table class="table table-bordered">
-                  <thead>
-                    <tr>
-                      <th>Código</th>
-                      <th>Descripción</th>
-                      <th>Genérico</th>
-                      <th>Clase</th>
-                      <th>Contable</th>
-                      <th>Grupo</th>
-                      <th>Subgrupo</th>
-                      <th>NIT</th>
-                      <th>% IVA</th>
-                      <th>Costo Unitario</th>
-                      <th>Maneja Inventario</th>
-                      <th>Und 1</th>
-                      <th>Can 1</th>
-                      <th>Und 2</th>
-                      <th>Can 2</th>
-                      <th>Und 3</th>
-                      <th>Can 3</th>
-                      <th>Und Vta</th>
-                      <th>Und Com</th>
-                      <th>% IVA Compra</th>
-                      <th>Maneja Lotes</th>
-                      <th>Ref Anulada</th>
-                      <th>Subgrupo2</th>
-                      <th>Subgrupo3</th>
-                      <th>Controlado</th>
-                      <th>Maneja Series</th>
-                      <th>Código Enlace</th>
-                      <th>Calificación ABC</th>
-                      <th>Eliminar</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(row, idx) in referencias" :key="idx">
-                      <td>{{ row.codigo }}</td>
-                      <td>{{ row.descripcion }}</td>
-                      <td>{{ row.generico }}</td>
-                      <td>{{ row.clase }}</td>
-                      <td>{{ row.contable }}</td>
-                      <td>{{ row.grupo }}</td>
-                      <td>{{ row.subgrupo }}</td>
-                      <td>{{ row.nit }}</td>
-                      <td>{{ row.porcentaje_iva }}</td>
-                      <td>{{ row.costo_unitario }}</td>
-                      <td>{{ row.maneja_inventario }}</td>
-                      <td>{{ row.und_1 }}</td>
-                      <td>{{ row.can_1 }}</td>
-                      <td>{{ row.und_2 }}</td>
-                      <td>{{ row.can_2 }}</td>
-                      <td>{{ row.und_3 }}</td>
-                      <td>{{ row.can_3 }}</td>
-                      <td>{{ row.und_vta }}</td>
-                      <td>{{ row.und_com }}</td>
-                      <td>{{ row.porcentaje_iva_compra }}</td>
-                      <td>{{ row.maneja_lotes }}</td>
-                      <td>{{ row.ref_anulada }}</td>
-                      <td>{{ row.subgrupo2 }}</td>
-                      <td>{{ row.subgrupo3 }}</td>
-                      <td>{{ row.controlado }}</td>
-                      <td>{{ row.maneja_series }}</td>
-                      <td>{{ row.codigo_enlace }}</td>
-                      <td>{{ row.calificacion_abc }}</td>
-                      <td>
-                        <button type="button" class="delete-button" @click="eliminarRow(idx)">❌</button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div class="modal-footer">
-              <button 
-                type="submit" 
-                class="submit-button align-start" 
-                :disabled="isLoading"
-                style="height: 38px; margin-bottom: 10px;"
-                @click="guardar_referencias"
-              >
-                <span v-if="isLoading" class="spinner"></span>
-                <span v-else>Registrar Referencias</span>
-              </button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-            </div>
-          </div>
-        </div>
-    </div>
-
   </LayoutView>
 
 </template>
@@ -235,12 +215,12 @@
 <script setup>
 import apiUrl from "../../config.js";
 import LayoutView from '../views/Layouts/LayoutView.vue';
-import { ref, onMounted, watch, reactive } from "vue";
+import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import axios from "axios";
 import { Modal } from 'bootstrap';
 import logo from "@/assets/favicon.png";
-const campos = reactive({
+const campos = ref({
   descripcion: false,
   descripcion2: false,
   descripcion3: false,
@@ -270,42 +250,37 @@ const campos = reactive({
 const referencias = ref(
   [
     {
-      "codigo": "",
-      "descripcion": "",
-      "generico": "",
-      "clase": "",
-      "contable": "",
-      "grupo": "",
-      "subgrupo": "",
-      "nit": "",
-      "porcentaje_iva": "",
-      "costo_unitario": "",
-      "maneja_inventario": "",
-      "und_1": "",
-      "can_1": "",
-      "und_2": "",
-      "can_2": "",
-      "und_3": "",
-      "can_3": "",
-      "und_vta": "",
-      "und_com": "",
-      "porcentaje_iva_compra": "",
-      "maneja_lotes": "",
-      "ref_anulada": "",
-      "subgrupo2": "",
-      "subgrupo3": "",
-      "controlado": "",
-      "maneja_series": "",
-      "codigo_enlace": "",
-      "calificacion_abc": ""
+        "codigo": "",
+        "descripcion": "",
+        "descripcion_2": "",
+        "descripcion_3": "",
+        "calificacion_abc": "",
+        "nit": "",
+        "precio_fob": "",
+        "bloqueo": "",
+        "und_1": "",
+        "can_1": "",
+        "und_vta": "",
+        "und_com": "",
+        "grupo": "",
+        "subgrupo": "",
+        "subgrupo2": "",
+        "subgrupo3": "",
+        "tipo_1": "",
+        "tipo_2": "",
+        "tipo_3": "",
+        "tipo_4": "",
+        "tipo_5": "",
+        "tipo_6": "",
+        "tipo_7": "",
+        "tipo_8": "",
+        "tipo_9": "",
     }
   ]
 );
-const mostrarAcordeonProductos = ref(false);
 
 const modalInstance = ref(null);
 const modalErrorInstance = ref(null);
-const productosModalInstance = ref(null);
 
 const msg = ref("");
 const errorMsg = ref("");
@@ -359,13 +334,19 @@ function procesarArchivo() {
   }
 }
 
-const guardar_referencias = async () => {
+const actualizar_referencias = async () => {
+    if (!campos.value.proveedor){
+      alert("Debe seleccionar el campo proveedor para actualizar.");
+      return;
+    }
     isLoading.value = true; // Activa el spinner y desactiva el botón
+
     try {
         const response = await axios.post(
-            `${apiUrl}/guardar_referencias`, 
+            `${apiUrl}/actualizar_referencias`, 
             {
-                referencias: referencias.value
+                referencias: referencias.value,
+                campos: campos.value
             },
             {
                 headers: {
@@ -375,56 +356,17 @@ const guardar_referencias = async () => {
         );
         if (response.status === 200) {
             // Cerrar la modal de productos si está activa antes de mostrar la de éxito
-            if (productosModalInstance.value && productosModalInstance.value._isShown) {
-                productosModalInstance.value.hide();
-            }
             msg.value = response.data.message;
             modalInstance.value.show();
         }
     } catch (error) {
         // Cerrar la modal de productos si está activa antes de mostrar la de error
-        if (productosModalInstance.value && productosModalInstance.value._isShown) {
-            productosModalInstance.value.hide();
-        }
         console.error('Error al cargar los datos:', error);
         modalErrorInstance.value.show();
         errorMsg.value = error.response.data.message;
     } finally {
         isLoading.value = false; // Desactiva el spinner y habilita el botón
     }
-};
-
-function agregarRow() {
-    referencias.value.push({
-      "codigo": "",
-      "descripcion": "",
-      "generico": "",
-      "clase": "",
-      "contable": "",
-      "grupo": "",
-      "subgrupo": "",
-      "nit": "",
-      "porcentaje_iva": "",
-      "costo_unitario": "",
-      "maneja_inventario": "",
-      "und_1": "",
-      "can_1": "",
-      "und_2": "",
-      "can_2": "",
-      "und_3": "",
-      "can_3": "",
-      "und_vta": "",
-      "und_com": "",
-      "porcentaje_iva_compra": "",
-      "maneja_lotes": "",
-      "ref_anulada": "",
-      "subgrupo2": "",
-      "subgrupo3": "",
-      "controlado": "",
-      "maneja_series": "",
-      "codigo_enlace": "",
-      "calificacion_abc": ""
-    });
 };
 
 function eliminarRow(index) {
@@ -434,68 +376,17 @@ function eliminarRow(index) {
 // ✅ Función para descargar el archivo del template excel
 const descargarArchivo = () => {
   const link = document.createElement('a');
-  link.href = '/template_crear_referencias.xlsx'; // Ruta relativa desde /public
-  link.download = 'template_crear_referencias.xlsx'; // Nombre sugerido al descargar
+  link.href = '/template_actualizar_referencias.xlsx'; // Ruta relativa desde /public
+  link.download = 'template_actualizar_referencias.xlsx'; // Nombre sugerido al descargar
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 };
 
-function abrirModalProductos() {
-  if (!productosModalInstance.value) {
-    productosModalInstance.value = new Modal(productosModal.value);
-  }
-  productosModalInstance.value.show();
-}
-
-// ✅ Watcher para mostrarAcordeonProductos
-watch(mostrarAcordeonProductos, (nuevoValor) => {
-  if (nuevoValor) {
-    // Si se habilita el checkbox, reinicia referencias a su estado inicial
-    referencias.value = [{
-      "codigo": "",
-      "descripcion": "",
-      "generico": "",
-      "clase": "",
-      "contable": "",
-      "grupo": "",
-      "subgrupo": "",
-      "nit": "",
-      "porcentaje_iva": "",
-      "costo_unitario": "",
-      "maneja_inventario": "",
-      "und_1": "",
-      "can_1": "",
-      "und_2": "",
-      "can_2": "",
-      "und_3": "",
-      "can_3": "",
-      "und_vta": "",
-      "und_com": "",
-      "porcentaje_iva_compra": "",
-      "maneja_lotes": "",
-      "ref_anulada": "",
-      "subgrupo2": "",
-      "subgrupo3": "",
-      "controlado": "",
-      "maneja_series": "",
-      "codigo_enlace": "",
-      "calificacion_abc": ""
-    }];
-  } else {
-    // Si se deshabilita el checkbox, limpia el input file
-    if (fileInput.value) {
-      fileInput.value.value = "";
-    }
-    archivoSeleccionado.value = null;
-  }
-});
-
 // ✅ Función mounted que carga información ANTES de que la página renderice
 onMounted(() => {
   modalInstance.value = new Modal(exitoModal);
   modalErrorInstance.value = new Modal(errorModal);
-  productosModalInstance.value = new Modal(productosModal);
 
 });
 
@@ -642,22 +533,6 @@ onMounted(() => {
   background: #ffe387;
 }
 
-.clean-button {
-  margin-top: 10px;
-  padding: 10px;
-  background: #940404;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s;
-  font-size: 0.9em;
-}
-
-.clean-button:hover {
-  background: #f84f4f;
-}
-
 .container-n {
     width: 80%; /* Igual que el contenedor superior */
     margin: 0 auto; /* Centra horizontalmente el contenedor */
@@ -693,7 +568,7 @@ thead {
     z-index: 10; /* Asegurar que esté sobre el contenido */
 }
 th {
-    background-color: #fff7dd; /* Nuevo color para el encabezado de la tabla */
+    background-color: #000000; /* Nuevo color para el encabezado de la tabla */
     color: black; /* Asegura que el texto sea legible */
 }
 
@@ -749,6 +624,11 @@ textarea.input-field {
   align-self: flex-start; /* Alinea el botón al inicio */
 }
 
+.submit-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
 .delete-button {
   background: white;
   border: none;
@@ -760,56 +640,6 @@ textarea.input-field {
 
 .delete-button:hover {
   background: #ffc4c4;
-}
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  gap: 2px;
-  font-size: 142px; /* Reduce el tamaño de la fuente */
-  padding: 78px;
-}
-
-.pagination label {
-  margin-right: 10px;
-  font-size: 1rem;
-}
-
-.pagination select {
-  margin-right: 20px;
-  padding: 4px;
-  font-size: 0.8rem;
-  height: 30px;
-}
-
-.pagination button {
-  background-color: #2778bf;
-  color: white;
-  border: none;
-  padding: 4px 8px;
-  margin: 0 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 13px;
-  height: 30px;
-  transition: background 0.3s;
-}
-
-.pagination button:hover {
-  background-color: #4385be;
-}
-
-
-.pagination button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-.pagination span {
-  margin: 0 10px;
-  font-size: 1rem;
 }
 
 .modal-body p {
@@ -889,22 +719,18 @@ textarea.input-field {
   overflow-y: auto;
 }
 
-/* Ajuste para el botón agregar dentro de la modal */
-#productosModal .round-button {
-  margin-left: 0;
-  margin-top: 0;
-  background-color: #2778bf;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.3s;
+/* Cambia el color de la cabecera de la tabla a amarillo */
+.productos-table-scroll th {
+    background-color: #fff7dd; /* Amarillo pastel, puedes cambiarlo */
+    color: #333;
+    font-weight: bold;
+    border-bottom: 2px solid #fff7dd;
 }
 
-#productosModal .round-button:hover {
-  background-color: #4385be;
+/* Efecto hover para filas de la tabla */
+.productos-table-scroll tbody tr:hover {
+    background-color: #fff9e3;
+    transition: background 0.2s;
 }
 
 .acordeon-table-scroll {

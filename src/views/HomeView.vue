@@ -10,15 +10,8 @@
         </div>
       </div>
 
-      <!-- Checkbox para habilitar el acordeón de productos (ahora primero) -->
-      <!-- <div style="margin: 20px 20px 0 20px; display: flex; align-items: center;">
-        <input type="checkbox" id="habilitarProductos" v-model="mostrarAcordeonProductos" style="margin-right: 8px;">
-        <label for="habilitarProductos" style="margin: 0;">Habilitar productos manualmente</label>
-      </div> -->
-
-      <!-- Inputs de archivo y botón cargar, ocultar si el checkbox está activo (ahora después del checkbox) -->
+      <!-- Inputs de archivo y botón cargar -->
       <div 
-        v-if="!mostrarAcordeonProductos"
         style="display: flex; align-items: center; margin: 20px 20px;"
       >
         <input 
@@ -49,7 +42,7 @@
 
       <!-- Tabla de referencias cargadas debajo del input file y botón -->
       <div 
-        v-if="!mostrarAcordeonProductos && referencias && referencias.length > 0 && referencias.some(p => 
+        v-if="referencias && referencias.length > 0 && referencias.some(p => 
           p.codigo || p.descripcion || p.generico || p.clase || p.contable ||
           p.grupo || p.subgrupo || p.nit || p.porcentaje_iva || p.costo_unitario ||
           p.maneja_inventario || p.und_1 || p.can_1 || p.und_2 || p.can_2 ||
@@ -146,129 +139,6 @@
         </div>
       </div>
 
-      <!-- Acordeón de productos solo si el checkbox está activo -->
-      <!-- <div v-if="mostrarAcordeonProductos" class="accordion" id="productosAccordion">
-          <div class="accordion-item" style="margin: 20px 20px;">
-            <h2 class="accordion-header" id="headingProductos">
-                <button 
-                    class="accordion-button collapsed" 
-                    type="button" 
-                    data-bs-toggle="collapse" 
-                    data-bs-target="#collapseProductos" 
-                    aria-expanded="false" 
-                    aria-controls="collapseProductos"
-                    >
-                    Referencias
-                </button>
-            </h2>
-            <div 
-                id="collapseProductos" 
-                class="accordion-collapse collapse" 
-                aria-labelledby="headingProductos" 
-                data-bs-parent="#productosAccordion"
-            >
-                <div class="accordion-body">
-                    <div class="filter-container">
-                      <div class="form-container">
-                          <form @submit.prevent="guardar_referencias" class="form-flex">
-                              <div class="acordeon-table-scroll">
-                                <table class="table table-bordered">
-                                  <thead>
-                                    <tr>
-                                      <th>Código</th>
-                                      <th>Descripción</th>
-                                      <th>Genérico</th>
-                                      <th>Clase</th>
-                                      <th>Contable</th>
-                                      <th>Grupo</th>
-                                      <th>Subgrupo</th>
-                                      <th>NIT</th>
-                                      <th>% IVA</th>
-                                      <th>Costo Unitario</th>
-                                      <th>Maneja Inventario</th>
-                                      <th>Und 1</th>
-                                      <th>Can 1</th>
-                                      <th>Und 2</th>
-                                      <th>Can 2</th>
-                                      <th>Und 3</th>
-                                      <th>Can 3</th>
-                                      <th>Und Vta</th>
-                                      <th>Und Com</th>
-                                      <th>% IVA Compra</th>
-                                      <th>Maneja Lotes</th>
-                                      <th>Subgrupo2</th>
-                                      <th>Subgrupo3</th>
-                                      <th>Controlado</th>
-                                      <th>Maneja Series</th>
-                                      <th>Código Enlace</th>
-                                      <th>Calificación ABC</th>
-                                      <th>Eliminar</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    <tr v-for="(row, index) in referencias" :key="index">
-                                      <td><input type="text" class="input-field" v-model="row.codigo" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.descripcion" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.generico" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.clase" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.contable" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.grupo" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.subgrupo" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.nit" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.porcentaje_iva" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.costo_unitario" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.maneja_inventario" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.und_1" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.can_1" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.und_2" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.can_2" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.und_3" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.can_3" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.und_vta" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.und_com" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.porcentaje_iva_compra" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.maneja_lotes" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.subgrupo2" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.subgrupo3" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.controlado" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.maneja_series" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.codigo_enlace" /></td>
-                                      <td><input type="text" class="input-field" v-model="row.calificacion_abc" /></td>
-                                      <td>
-                                        <button type="button" class="delete-button" @click="eliminarRow(index)">❌</button>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </div>
-                              <hr>
-                              <div style="margin-top: 16px;">
-                                <button 
-                                  class="round-button" 
-                                  style="position:static; width:40px; height:40px; font-size:18px;" 
-                                  type="button"
-                                  @click="agregarRow"
-                                >
-                                  <i class="fa-solid fa-plus"></i>
-                                </button>
-                              </div>
-                              <div class="column-group">
-                                  <button 
-                                    type="submit" 
-                                    class="submit-button align-start" 
-                                    :disabled="isLoading"
-                                  >
-                                    <span v-if="isLoading" class="spinner"></span>
-                                    <span v-else>Registrar Referencias</span>
-                                  </button>
-                              </div>
-                          </form>
-                      </div> 
-                    </div>
-                </div>
-            </div>
-          </div>
-      </div> -->
     </div>
 
     <!-- Modal de éxito -->
@@ -314,7 +184,7 @@
 <script setup>
 import apiUrl from "../../config.js";
 import LayoutView from '../views/Layouts/LayoutView.vue';
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import axios from "axios";
 import { Modal } from 'bootstrap';
@@ -355,7 +225,6 @@ const referencias = ref(
     }
   ]
 );
-const mostrarAcordeonProductos = ref(false);
 
 const modalInstance = ref(null);
 const modalErrorInstance = ref(null);
@@ -441,44 +310,9 @@ const guardar_referencias = async () => {
     }
 };
 
-function agregarRow() {
-    referencias.value.push({
-      "codigo": "",
-      "descripcion": "",
-      "generico": "",
-      "clase": "",
-      "contable": "",
-      "grupo": "",
-      "subgrupo": "",
-      "nit": "",
-      "porcentaje_iva": "",
-      "costo_unitario": "",
-      "maneja_inventario": "",
-      "und_1": "",
-      "can_1": "",
-      "und_2": "",
-      "can_2": "",
-      "und_3": "",
-      "can_3": "",
-      "und_vta": "",
-      "und_com": "",
-      "porcentaje_iva_compra": "",
-      "maneja_lotes": "",
-      "ref_anulada": "",
-      "subgrupo2": "",
-      "subgrupo3": "",
-      "controlado": "",
-      "maneja_series": "",
-      "codigo_enlace": "",
-      "calificacion_abc": ""
-    });
-};
-
 function eliminarRow(index) {
     referencias.value.splice(index, 1);
 };
-
-
 
 // ✅ Función para descargar el archivo del template excel
 const descargarArchivo = () => {
@@ -489,49 +323,6 @@ const descargarArchivo = () => {
   link.click();
   document.body.removeChild(link);
 };
-
-// ✅ Watcher para mostrarAcordeonProductos
-watch(mostrarAcordeonProductos, (nuevoValor) => {
-  if (nuevoValor) {
-    // Si se habilita el checkbox, reinicia referencias a su estado inicial
-    referencias.value = [{
-      "codigo": "",
-      "descripcion": "",
-      "generico": "",
-      "clase": "",
-      "contable": "",
-      "grupo": "",
-      "subgrupo": "",
-      "nit": "",
-      "porcentaje_iva": "",
-      "costo_unitario": "",
-      "maneja_inventario": "",
-      "und_1": "",
-      "can_1": "",
-      "und_2": "",
-      "can_2": "",
-      "und_3": "",
-      "can_3": "",
-      "und_vta": "",
-      "und_com": "",
-      "porcentaje_iva_compra": "",
-      "maneja_lotes": "",
-      "ref_anulada": "",
-      "subgrupo2": "",
-      "subgrupo3": "",
-      "controlado": "",
-      "maneja_series": "",
-      "codigo_enlace": "",
-      "calificacion_abc": ""
-    }];
-  } else {
-    // Si se deshabilita el checkbox, limpia el input file
-    if (fileInput.value) {
-      fileInput.value.value = "";
-    }
-    archivoSeleccionado.value = null;
-  }
-});
 
 // ✅ Función mounted que carga información ANTES de que la página renderice
 onMounted(() => {
@@ -802,56 +593,6 @@ textarea.input-field {
   background: #ffc4c4;
 }
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  gap: 2px;
-  font-size: 142px; /* Reduce el tamaño de la fuente */
-  padding: 78px;
-}
-
-.pagination label {
-  margin-right: 10px;
-  font-size: 1rem;
-}
-
-.pagination select {
-  margin-right: 20px;
-  padding: 4px;
-  font-size: 0.8rem;
-  height: 30px;
-}
-
-.pagination button {
-  background-color: #2778bf;
-  color: white;
-  border: none;
-  padding: 4px 8px;
-  margin: 0 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 13px;
-  height: 30px;
-  transition: background 0.3s;
-}
-
-.pagination button:hover {
-  background-color: #4385be;
-}
-
-
-.pagination button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-.pagination span {
-  margin: 0 10px;
-  font-size: 1rem;
-}
-
 .modal-body p {
   word-wrap: break-word; /* Permite que las palabras largas se dividan en varias líneas */
   overflow-wrap: break-word; /* Asegura que el texto se ajuste al contenedor */
@@ -929,24 +670,6 @@ textarea.input-field {
   overflow-y: auto;
 }
 
-/* Ajuste para el botón agregar dentro de la modal */
-#productosModal .round-button {
-  margin-left: 0;
-  margin-top: 0;
-  background-color: #2778bf;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.3s;
-}
-
-#productosModal .round-button:hover {
-  background-color: #4385be;
-}
-
 .acordeon-table-scroll {
   width: 100%;
   overflow-x: auto;
@@ -968,7 +691,6 @@ textarea.input-field {
 .productos-table-scroll tbody tr:hover {
     background-color: #fff9e3;
     transition: background 0.2s;
-    cursor: pointer;
 }
 
 @media (max-width: 768px) {
