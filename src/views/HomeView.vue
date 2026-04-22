@@ -125,18 +125,30 @@
             </tr>
           </tbody>
         </table>
-        <div style="margin-top: 16px;">
-          <button 
-            type="submit" 
-            class="submit-button align-start" 
-            :disabled="isLoading"
-            style="height: 38px; margin-bottom: 10px;"
-            @click="guardar_referencias"
-          >
-            <span v-if="isLoading" class="spinner"></span>
-            <span v-else>Registrar Referencias</span>
-          </button>
-        </div>
+      </div>
+
+      <!-- Botón fuera de la tabla -->
+      <div
+        v-if="referencias && referencias.length > 0 && referencias.some(p =>
+          p.codigo || p.descripcion || p.generico || p.clase || p.contable ||
+          p.grupo || p.subgrupo || p.nit || p.porcentaje_iva || p.costo_unitario ||
+          p.maneja_inventario || p.und_1 || p.can_1 || p.und_2 || p.can_2 ||
+          p.und_3 || p.can_3 || p.und_vta || p.und_com || p.porcentaje_iva_compra ||
+          p.maneja_lotes || p.subgrupo2 || p.subgrupo3 || p.controlado ||
+          p.maneja_series || p.codigo_enlace || p.calificacion_abc
+        )"
+        style="margin: 0 20px 20px 20px;"
+      >
+        <button 
+          type="submit" 
+          class="submit-button align-start" 
+          :disabled="isLoading"
+          style="height: 38px;"
+          @click="guardar_referencias"
+        >
+          <span v-if="isLoading" class="spinner"></span>
+          <span v-else>Registrar Referencias</span>
+        </button>
       </div>
 
     </div>
@@ -666,7 +678,7 @@ textarea.input-field {
 
 /* Scroll para la tabla de productos en la modal */
 .productos-table-scroll {
-  max-height: 350px;
+  max-height: 550px;
   overflow-y: auto;
 }
 
